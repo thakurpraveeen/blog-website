@@ -1,0 +1,209 @@
+file:///C:/Users/Praveen%20thakur/OneDrive/Desktop/project%20daa/porject.html
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mega Blog with Images</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12" class="avatar">
+    <h2>Login</h2>
+    <input id="username" placeholder="Username">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<header>
+  <h1>🍰 Mega Blog</h1>
+  <div>
+    <span id="userDisplay"></span>
+    <button onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<!-- HERO IMAGE -->
+<section class="hero">
+  <h2>Food & Recipe Blog</h2>
+  <p>Discover delicious recipes with images</p>
+</section>
+
+<main>
+  <div class="post">
+    <img src="https://images.unsplash.com/photo-1605475128023-1c6f2c3c4b0d" class="post-img">
+
+    <h2>Amazing Chocolate Cupcakes</h2>
+    <p>Soft, fluffy cupcakes with creamy chocolate frosting.</p>
+
+    <button onclick="openModal()">📖 Read More</button>
+    <button onclick="likePost()">❤️ Like</button>
+    <button onclick="savePost()">🔖 Save</button>
+
+    <p id="likes">Likes: 0</p>
+  </div>
+</main>
+
+<!-- BLOG MODAL -->
+<div id="blogModal" class="modal">
+  <div class="modal-content large">
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b" class="modal-img">
+
+    <h2>Chocolate Cupcakes Recipe</h2>
+    <p>
+      Ingredients: Flour, Cocoa, Sugar, Butter <br>
+      Steps: Mix → Bake → Frost → Serve
+    </p>
+
+    <h3>Comments</h3>
+    <input id="commentInput" placeholder="Write a comment">
+    <button onclick="addComment()">Post</button>
+
+    <ul id="commentList"></ul>
+
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+CSS
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mega Blog with Images</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12" class="avatar">
+    <h2>Login</h2>
+    <input id="username" placeholder="Username">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<header>
+  <h1>🍰 Mega Blog</h1>
+  <div>
+    <span id="userDisplay"></span>
+    <button onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<!-- HERO IMAGE -->
+<section class="hero">
+  <h2>Food & Recipe Blog</h2>
+  <p>Discover delicious recipes with images</p>
+</section>
+
+<main>
+  <div class="post">
+    <img src="https://images.unsplash.com/photo-1605475128023-1c6f2c3c4b0d" class="post-img">
+
+    <h2>Amazing Chocolate Cupcakes</h2>
+    <p>Soft, fluffy cupcakes with creamy chocolate frosting.</p>
+
+    <button onclick="openModal()">📖 Read More</button>
+    <button onclick="likePost()">❤️ Like</button>
+    <button onclick="savePost()">🔖 Save</button>
+
+    <p id="likes">Likes: 0</p>
+  </div>
+</main>
+
+<!-- BLOG MODAL -->
+<div id="blogModal" class="modal">
+  <div class="modal-content large">
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b" class="modal-img">
+
+    <h2>Chocolate Cupcakes Recipe</h2>
+    <p>
+      Ingredients: Flour, Cocoa, Sugar, Butter <br>
+      Steps: Mix → Bake → Frost → Serve
+    </p>
+
+    <h3>Comments</h3>
+    <input id="commentInput" placeholder="Write a comment">
+    <button onclick="addComment()">Post</button>
+
+    <ul id="commentList"></ul>
+
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+Javascript
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likes").innerText = "Likes: " + likes;
+
+/* LOGIN */
+window.onload = () => {
+  if (!localStorage.getItem("user")) {
+    document.getElementById("loginModal").style.display = "flex";
+  } else {
+    document.getElementById("userDisplay").innerText =
+      "👤 " + localStorage.getItem("user");
+  }
+};
+
+function login() {
+  const user = document.getElementById("username").value;
+  if (user) {
+    localStorage.setItem("user", user);
+    document.getElementById("loginModal").style.display = "none";
+    document.getElementById("userDisplay").innerText = "👤 " + user;
+  }
+}
+
+/* DARK MODE */
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+/* LIKE */
+function likePost() {
+  likes++;
+  localStorage.setItem("likes", likes);
+  document.getElementById("likes").innerText = "Likes: " + likes;
+}
+
+/* SAVE */
+function savePost() {
+  alert("Post saved!");
+}
+
+/* MODAL */
+function openModal() {
+  document.getElementById("blogModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("blogModal").style.display = "none";
+}
+
+/* COMMENTS */
+function addComment() {
+  const input = document.getElementById("commentInput");
+  if (input.value === "") return;
+
+  const li = document.createElement("li");
+  li.innerText = input.value;
+  document.getElementById("commentList").appendChild(li);
+  input.value = "";
+}
+
+
+
